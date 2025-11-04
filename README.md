@@ -1,6 +1,14 @@
 # 📄🎹 Paper Piano - Webcam-based Interactive Piano
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
+[![OpenCV](https://img.shields.io/badge/OpenCV-4.8-green.svg)](https://opencv.org/)
+[![MediaPipe](https://img.shields.io/badge/MediaPipe-0.10-red.svg)](https://mediapipe.dev/)
+
 A unique computer vision project that transforms a hand-drawn piano on paper into a playable musical instrument using your webcam!
+
+![Python](https://img.shields.io/badge/Python-Computer%20Vision-blue)
+![Status](https://img.shields.io/badge/Status-Working-success)
 
 ## 🌟 What Makes This Project Different?
 
@@ -189,7 +197,17 @@ Possible improvements:
 - Optimal distance: 30-50cm from webcam
 - The mirror effect is enabled for natural interaction
 
-## 🤝 Credits
+## 🤝 Contributing
+
+Contributions are welcome! Whether it's bug reports, feature requests, or code contributions, we appreciate your help in making Paper Piano better.
+
+Please read our [Contributing Guidelines](CONTRIBUTING.md) for details on:
+- How to report bugs
+- How to suggest features
+- Code style guidelines
+- Pull request process
+
+## 🙏 Credits
 
 Created with:
 - OpenCV for computer vision
@@ -199,11 +217,20 @@ Created with:
 
 ## 📄 License
 
-This project is free to use for educational purposes.
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+Free to use, modify, and distribute for personal and educational purposes.
+
+## ⭐ Support
+
+If you find this project useful:
+- Give it a ⭐ on GitHub
+- Share it with others
+- Contribute to make it better!
 
 ---
 
 **Enjoy playing your paper piano! 🎹✨**
 
-For any issues or questions, feel free to modify and experiment with the code!
+For any issues or questions, please open an issue on GitHub or check out the [Contributing Guidelines](CONTRIBUTING.md).
 
