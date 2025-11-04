@@ -175,32 +175,48 @@ class PaperPiano:
         
         h, w, c = frame.shape
         
-        # Get index finger tip (landmark 8)
-        index_tip = hand_landmarks.landmark[8]
-        finger_x = int(index_tip.x * w)
-        finger_y = int(index_tip.y * h)
+        # Define all 5 fingertip landmarks
+        # MediaPipe hand landmarks: Thumb=4, Index=8, Middle=12, Ring=16, Pinky=20
+        fingertip_indices = [4, 8, 12, 16, 20]
+        fingertip_names = ['Thumb', 'Index', 'Middle', 'Ring', 'Pinky']
+        fingertip_colors = [
+            (255, 0, 255),    # Magenta for thumb
+            (255, 0, 255),    # Magenta for index
+            (0, 255, 255),    # Cyan for middle
+            (255, 255, 0),    # Yellow for ring
+            (0, 255, 0)       # Green for pinky
+        ]
         
-        # Draw finger tip
-        cv2.circle(frame, (finger_x, finger_y), 15, (255, 0, 255), -1)
-        cv2.circle(frame, (finger_x, finger_y), 18, (255, 255, 255), 2)
-        
-        # Check which key (if any) the finger is touching
+        # Reset all keys to not pressed initially
         current_time = time.time()
+        keys_currently_pressed = [False] * len(self.key_regions)
         
-        for i, key_region in enumerate(self.key_regions):
-            if self.is_point_in_polygon((finger_x, finger_y), key_region):
-                self.key_pressed[i] = True
-                
-                # Play sound with debouncing
-                note = self.notes[i]
-                if note in self.sounds:
-                    if note not in self.last_played or \
-                       (current_time - self.last_played[note]) > self.debounce_time:
-                        self.sounds[note].play()
-                        self.last_played[note] = current_time
-                        print(f"Playing note: {note}")
-            else:
-                self.key_pressed[i] = False
+        # Check each fingertip
+        for finger_idx, (landmark_idx, finger_name, color) in enumerate(zip(fingertip_indices, fingertip_names, fingertip_colors)):
+            fingertip = hand_landmarks.landmark[landmark_idx]
+            finger_x = int(fingertip.x * w)
+            finger_y = int(fingertip.y * h)
+            
+            # Draw fingertip with unique color
+            cv2.circle(frame, (finger_x, finger_y), 12, color, -1)
+            cv2.circle(frame, (finger_x, finger_y), 15, (255, 255, 255), 2)
+            
+            # Check which key (if any) this finger is touching
+            for i, key_region in enumerate(self.key_regions):
+                if self.is_point_in_polygon((finger_x, finger_y), key_region):
+                    keys_currently_pressed[i] = True
+                    
+                    # Play sound with debouncing
+                    note = self.notes[i]
+                    if note in self.sounds:
+                        if note not in self.last_played or \
+                           (current_time - self.last_played[note]) > self.debounce_time:
+                            self.sounds[note].play()
+                            self.last_played[note] = current_time
+                            print(f"Playing note: {note} (with {finger_name})")
+        
+        # Update key pressed states
+        self.key_pressed = keys_currently_pressed
         
         return frame
     
@@ -225,7 +241,7 @@ class PaperPiano:
         print("\nInstructions:")
         print("1. Place your paper piano in view of the webcam")
         print("2. Click on the 4 corners to calibrate (TL, TR, BR, BL)")
-        print("3. Use your index finger to play notes")
+        print("3. Use ALL 5 FINGERS to play notes and chords!")
         print("4. Press 'r' to recalibrate")
         print("5. Press 'q' to quit")
         print("=" * 60)

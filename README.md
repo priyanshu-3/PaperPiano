@@ -15,13 +15,16 @@ A unique computer vision project that transforms a hand-drawn piano on paper int
 Unlike other virtual piano projects, this one:
 - Uses a **physical paper** with drawn piano keys
 - **Locks onto your paper** piano through webcam calibration
-- Detects your **fingertip** touching the paper keys in real-time
-- Plays piano sounds based on which key your finger touches
+- Detects **all 5 fingertips** touching the paper keys in real-time
+- Plays piano sounds based on which keys your fingers touch
+- Supports **playing chords** with multiple fingers simultaneously!
 
 ## 🎯 Features
 
 - ✅ Real-time hand tracking using MediaPipe
-- ✅ Accurate fingertip detection
+- ✅ **All 5 fingers detection** - play with your entire hand!
+- ✅ **Multi-finger support** - play chords and multiple notes at once
+- ✅ Unique color coding for each finger (visual feedback)
 - ✅ Custom paper piano calibration
 - ✅ 8 piano keys (one complete octave: C4 to C5)
 - ✅ Visual feedback when keys are pressed
@@ -92,10 +95,14 @@ python paper_piano.py
    - The system will automatically divide your paper into 8 keys
 
 3. **Play the piano:**
-   - Point your **index finger** at any key on the paper
-   - Touch the paper (or hover closely)
-   - The corresponding note will play!
-   - Visual feedback shows which key is pressed (green highlight)
+   - Use **all 5 fingers** to touch keys on the paper
+   - Each fingertip is tracked with a unique color:
+     - 🟣 Magenta: Thumb & Index
+     - 🟦 Cyan: Middle finger
+     - 🟡 Yellow: Ring finger
+     - 🟢 Green: Pinky
+   - Play single notes or **chords** by using multiple fingers!
+   - Visual feedback shows which keys are pressed (green highlight)
 
 4. **Controls:**
    - `q` - Quit the application
@@ -107,12 +114,13 @@ python paper_piano.py
 
 1. **Video Capture:** OpenCV captures webcam feed
 2. **Hand Tracking:** MediaPipe detects hand landmarks (21 points)
-3. **Fingertip Detection:** Tracks index finger tip (landmark #8)
+3. **Fingertip Detection:** Tracks all 5 fingertips (landmarks #4, #8, #12, #16, #20)
 4. **Calibration:** User defines piano boundaries by clicking corners
 5. **Key Mapping:** Divides the paper into 8 equal key regions
-6. **Collision Detection:** Checks if fingertip is within any key region
-7. **Audio Playback:** Plays corresponding piano note using pygame
-8. **Debouncing:** Prevents rapid repeated triggers (0.3s cooldown)
+6. **Collision Detection:** Checks if any fingertip is within any key region
+7. **Multi-finger Support:** Allows multiple keys to be pressed simultaneously
+8. **Audio Playback:** Plays corresponding piano notes using pygame
+9. **Debouncing:** Prevents rapid repeated triggers (0.3s cooldown)
 
 ### Key Technologies
 
@@ -185,10 +193,12 @@ Possible improvements:
 - [ ] Black keys (sharps and flats)
 - [ ] Recording and playback functionality
 - [ ] Different instrument sounds
-- [ ] Multi-finger detection (play chords)
+- [x] ~~Multi-finger detection (play chords)~~ ✅ **IMPLEMENTED!**
 - [ ] Auto-detection of paper using ArUco markers
 - [ ] Visual sheet music display
 - [ ] MIDI output support
+- [ ] Velocity sensitivity based on finger speed
+- [ ] Save and load custom key mappings
 
 ## 📝 Notes
 
